@@ -4,7 +4,7 @@ import { SCENARIOS, SANDBOX_CONFIG } from './engine/Scenarios';
 import { ScenarioSelector } from './components/ScenarioSelector';
 import { GameLoop } from './components/GameLoop';
 
-type GameScreen = 'menu' | 'game';
+type GameScreen = 'menu' | 'game' | 'assets';
 
 const App: React.FC = () => {
   const [screen, setScreen] = useState<GameScreen>('menu');
@@ -46,6 +46,10 @@ const App: React.FC = () => {
     setScreen('game');
   };
 
+  const handleOpenAssetGallery = () => {
+    setScreen('assets');
+  };
+
   const handleExitGame = () => {
     setCurrentScenario(null);
     setScreen('menu');
@@ -62,6 +66,7 @@ const App: React.FC = () => {
           completedScenarios={completedScenarios}
           onSelectScenario={handleSelectScenario}
           onSelectSandbox={handleSelectSandbox}
+          onOpenAssetGallery={handleOpenAssetGallery}
         />
       )}
       {screen === 'game' && currentScenario && (
@@ -70,6 +75,64 @@ const App: React.FC = () => {
           onExit={handleExitGame}
           onComplete={handleCompleteScenario}
         />
+      )}
+      {screen === 'assets' && (
+        <div style={{
+          minHeight: '100vh',
+          background: '#0a0a0a',
+          padding: '40px',
+        }}>
+          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+            <h1 style={{
+              color: '#cc66ff',
+              textAlign: 'center',
+              margin: '0 0 10px 0',
+              fontSize: '28px',
+              letterSpacing: '2px',
+            }}>
+              ASSET GALLERY
+            </h1>
+            <p style={{
+              color: '#666',
+              textAlign: 'center',
+              margin: '0 0 40px 0',
+              fontSize: '12px',
+            }}>
+              Visual Design Prototypes
+            </p>
+
+            {/* Placeholder content - add your assets here */}
+            <div style={{
+              background: '#1a1a1a',
+              border: '1px solid #333',
+              borderRadius: '8px',
+              padding: '40px',
+              textAlign: 'center',
+            }}>
+              <p style={{ color: '#666', margin: 0 }}>
+                Add visual assets here for prototyping
+              </p>
+            </div>
+
+            <button
+              onClick={() => setScreen('menu')}
+              style={{
+                marginTop: '40px',
+                width: '100%',
+                background: '#1a1a1a',
+                border: '1px solid #444',
+                borderRadius: '8px',
+                padding: '15px',
+                color: '#fff',
+                fontSize: '14px',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              Back to Menu
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

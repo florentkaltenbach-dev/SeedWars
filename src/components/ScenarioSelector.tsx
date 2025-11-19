@@ -6,12 +6,14 @@ interface ScenarioSelectorProps {
   completedScenarios: string[];
   onSelectScenario: (scenario: ScenarioConfig) => void;
   onSelectSandbox: () => void;
+  onOpenAssetGallery?: () => void;
 }
 
 export const ScenarioSelector: React.FC<ScenarioSelectorProps> = ({
   completedScenarios,
   onSelectScenario,
   onSelectSandbox,
+  onOpenAssetGallery,
 }) => {
   const eras = [
     { number: 1, name: 'Survival', color: '#00ff88' },
@@ -239,6 +241,44 @@ export const ScenarioSelector: React.FC<ScenarioSelectorProps> = ({
             </p>
           </button>
         </div>
+
+        {/* Asset Gallery - Visual Prototyping */}
+        {onOpenAssetGallery && (
+          <div style={{ marginTop: '20px' }}>
+            <button
+              onClick={onOpenAssetGallery}
+              style={{
+                width: '100%',
+                background: '#1a1a1a',
+                border: '1px solid #cc66ff44',
+                borderRadius: '8px',
+                padding: '15px',
+                textAlign: 'center',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <h3
+                style={{
+                  color: '#cc66ff',
+                  margin: '0 0 6px 0',
+                  fontSize: '14px',
+                }}
+              >
+                Asset Gallery
+              </h3>
+              <p
+                style={{
+                  color: '#666',
+                  margin: 0,
+                  fontSize: '11px',
+                }}
+              >
+                Preview visual assets and design prototypes
+              </p>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Version */}
